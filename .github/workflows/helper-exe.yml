@@ -1,0 +1,16 @@
+name: Helper exe
+on:
+  workflow_dispatch:
+  push:
+    paths: ["ra-helper.py", ".github/workflows/helper-exe.yml"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pyinstaller
+      - run: python -m PyInstaller --onefile --console --name ra-helper ra-helper.py
+      - uses: actions/upload-artifact@v4
+        with: { name: ra-helper-exe, path: dist/ra-helper.exe }
